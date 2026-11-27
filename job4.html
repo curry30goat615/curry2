@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>晨光阅读会 · Morning Reading Club</title>
+    <style>
+        /* 页面底色以晨光为主，让橙色主卡片自然融入页面 */
+        body {
+            background: linear-gradient(135deg, #74330f 0%, #bf5c1d 45%, #ffc27d 100%);
+            color: #3f2614;
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            text-align: center;
+        }
+
+        /* 作业指定样式：除 background-color 外均保持原样 */
+        .page {
+            display: inline-block;
+            background-color: #FFA54C;
+            box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+            text-align: left;
+            max-width: 720px;
+        }
+
+        /* 并集选择器：统一六级标题的基础样式 */
+        h1, h2, h3, h4, h5, h6 {
+            color: #3b2414;
+            letter-spacing: 1px;
+            line-height: 1.25;
+        }
+
+        /* 顶部标题区 */
+        .hero {
+            background: #7d3410;
+            color: #fff9f0;
+            margin: 16px;
+            padding: 46px 32px 38px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: #fff9f0;
+            font-size: 34px;
+            line-height: 1.35;
+            margin: 12px 0 0;
+        }
+
+        .eyebrow {
+            color: #ffd2a1;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* 五个内容区统一留出呼吸空间 */
+        .section {
+            background: #fffaf3;
+            margin: 16px;
+            padding: 30px 32px;
+        }
+
+        .section-heading {
+            margin: 0 0 18px;
+        }
+
+        .section-heading h2 {
+            font-size: 26px;
+            margin: 0 0 8px;
+        }
+
+        .section-heading h3 {
+            font-size: 24px;
+            margin: 0 0 8px;
+        }
+
+        .section-heading p {
+            color: #8b6344;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .intro-text {
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 0 0 12px;
+        }
+
+        /* ID 选择器：仅强调重要的提示段落 */
+        p#intro {
+            background: #fff0dc;
+            color: #9e2f17;
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1.7;
+            margin: 22px 0 0;
+            padding: 16px 18px;
+        }
+
+        /* 报名信息表格 */
+        .table-wrap {
+            background: #fffaf3;
+            margin: 16px;
+            padding: 30px 32px;
+        }
+
+        table {
+            background: #fff;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        th {
+            background: #7d3410;
+            color: #fff9f0;
+            font-weight: bold;
+            letter-spacing: 1px;
+            line-height: 2.4;
+            text-align: left;
+        }
+
+        td {
+            color: #4b3020;
+            line-height: 2.3;
+        }
+
+        table tr:nth-child(even) {
+            background: #fff4e7;
+        }
+
+        table tr:hover {
+            background: #ffe4c2;
+        }
+
+        /* 后代选择器：只突出表格中的成员链接 */
+        div table a {
+            color: #a33a18;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* 链接伪类 */
+        a:link {
+            color: #a33a18;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #754a34;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #d14c1d;
+            text-decoration: underline;
+        }
+
+        a:active {
+            color: #174c75;
+            text-decoration: underline;
+        }
+
+        /* 页面链接区及带类名的链接 */
+        .routes {
+            background: #fffaf3;
+            margin: 16px;
+            padding: 26px 32px;
+            text-align: center;
+        }
+
+        .routes p {
+            font-size: 16px;
+            line-height: 2.1;
+            margin: 0;
+        }
+
+        a.red {
+            color: #b33618;
+            font-weight: bold;
+        }
+
+        a.blue {
+            color: #175a7d;
+            font-weight: bold;
+        }
+
+        /* 底部公告区 */
+        .notice {
+            background: #54250d;
+            color: #fff1e3;
+            font-size: 14px;
+            line-height: 2;
+            margin: 16px;
+            padding: 26px 32px;
+        }
+
+        /* 伪元素：段落首字放大，div 第一行强调 */
+        p::first-letter {
+            color: #bd441b;
+            font-size: 150%;
+            font-weight: bold;
+        }
+
+        div::first-line {
+            font-weight: bold;
+        }
+
+        .hero p::first-letter,
+        .notice::first-line {
+            color: #ffd3a6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- 顶部标题区 -->
+    <div class="hero">
+        <p class="eyebrow">Morning Reading · Autumn 2026</p>
+        <h1>晨光阅读会 · Morning Reading Club</h1>
+    </div>
+
+    <!-- 活动介绍区 -->
+    <div class="section">
+        <div class="section-heading">
+            <h2 id="intro">把清晨留给阅读</h2>
+            <p>每周六 · 07:30 - 09:00 · 图书馆东侧草坪</p>
+        </div>
+        <p class="intro-text">
+            清晨的第一束光落在书页上，我们围坐在一起，用半小时安静阅读，再用半小时分享彼此划下的句子。这里不追求阅读速度，只珍惜一段清醒、专注而温暖的晨间时光。
+        </p>
+        <p class="intro-text">
+            你可以带一本正在读的书，也可以从现场书篮中自由挑选。咖啡与热茶会在开场前准备好，活动结束后还可交换书签和阅读清单。
+        </p>
+        <p id="intro">
+            重要提示：本期活动限 12 人，请提前 10 分钟签到；如遇雨天，集合地点改为一楼玻璃阅读区。
+        </p>
+    </div>
+
+    <!-- 活动报名信息表格区 -->
+    <div class="table-wrap">
+        <div class="section-heading">
+            <h3>本期晨读成员</h3>
+            <p>3 位成员已确认参加</p>
+        </div>
+        <table>
+            <tr>
+                <th>编号</th>
+                <th>成员</th>
+                <th>正在阅读</th>
+                <th>到场时间</th>
+            </tr>
+            <tr>
+                <td>01</td>
+                <td><a href="#intro">林晓</a></td>
+                <td>《人间草木》</td>
+                <td>07:20</td>
+            </tr>
+            <tr>
+                <td>02</td>
+                <td><a href="#intro">周宁</a></td>
+                <td>《瓦尔登湖》</td>
+                <td>07:25</td>
+            </tr>
+            <tr>
+                <td>03</td>
+                <td><a href="#intro">Mia</a></td>
+                <td>《The Little Prince》</td>
+                <td>07:30</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- 页面链接区 -->
+    <div class="routes">
+        <p>
+            <a class="red" href="https://curry30goat615.github.io/curry1/work2.html">查看往期活动照片</a><br>
+            <a class="blue" href="job3.html">在线咨询活动详情</a>
+        </p>
+    </div>
+
+    <!-- 底部公告区 -->
+    <div class="notice">
+        集合地点：图书馆东侧草坪晨光阅读角。<br>
+        携带物品：一本想读的书、一支笔，以及放松的心情。<br>
+        温馨提醒：活动期间请将手机调至静音，让清晨只有翻页声与交谈声。
+    </div>
+
+</div>
+
+</body>
+</html>
